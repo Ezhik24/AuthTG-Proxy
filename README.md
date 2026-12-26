@@ -10,7 +10,7 @@
 
 ## Установка
 
-1. Скопируйте `AuthTGVelocity-1.1.jar` в `plugins/` Velocity.
+1. Скопируйте `AuthTGVelocity-1.2.jar` в `plugins/` Velocity.
 2. Скопируйте `AuthTG-3.1.jar` в `plugins/` Paper-сервера авторизации.
 3. В `velocity.toml` добавьте backend и modern forwarding:
 

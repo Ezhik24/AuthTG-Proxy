@@ -45,7 +45,7 @@ import java.util.concurrent.TimeUnit;
 @Plugin(
         id = "authtgvelocity",
         name = "AuthTGVelocity",
-        version = "1.1",
+        version = "1.2",
         authors = {"Ezhik24", "ABBAfan", "gas333t"},
         description = "Velocity side for AuthTG"
 )
@@ -146,8 +146,6 @@ public class AuthTGVelocity {
 
         if (routedCommands.contains(commandName)) {
             if (isConnectedToHub(player)) {
-                // Explicitly send AuthTG commands to the backend. Leaving the default
-                // result can make Velocity or another proxy plugin consume the command.
                 event.setResult(CommandExecuteEvent.CommandResult.forwardToServer(rawCommand));
             } else {
                 event.setResult(CommandExecuteEvent.CommandResult.denied());
@@ -255,10 +253,6 @@ public class AuthTGVelocity {
     public void onServerPreConnect(ServerPreConnectEvent event) {
         Player player = event.getPlayer();
         String targetServerName = event.getOriginalServer().getServerInfo().getName();
-
-        // An unauthenticated player must be able to enter the configured auth server.
-        // Previously every connection was denied, including the connection initiated by
-        // routeCommandToHub(), so /login and /register could never reach a custom lobby.
         if (authorizingPlayers.contains(player.getUniqueId())
                 && !targetServerName.equalsIgnoreCase(hubServerName)) {
             event.setResult(ServerPreConnectEvent.ServerResult.denied());
